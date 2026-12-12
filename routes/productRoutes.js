@@ -1,0 +1,11 @@
+import { Router } from "express";
+import { getProducts, createProduct, updateProduct, deleteProduct, getDashboard } from "../controllers/productController.js";
+import { protect } from "../middleware/authMiddleware.js";
+const router = Router();
+router.use(protect);
+router.get("/", getProducts);
+router.get("/dashboard", getDashboard);
+router.post("/", createProduct);
+router.put("/:id", updateProduct);
+router.delete("/:id", deleteProduct);
+export default router;

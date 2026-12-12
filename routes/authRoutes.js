@@ -1,0 +1,12 @@
+import { Router } from "express";
+import { setupStatus, setupAdmin, login, logout, me, createStaff, listStaff } from "../controllers/authController.js";
+import { protect, adminOnly } from "../middleware/authMiddleware.js";
+const router = Router();
+router.get("/setup-status", setupStatus);
+router.post("/setup-admin", setupAdmin);
+router.post("/login", login);
+router.post("/logout", logout);
+router.get("/me", protect, me);
+router.get("/staff", protect, adminOnly, listStaff);
+router.post("/staff", protect, adminOnly, createStaff);
+export default router;
